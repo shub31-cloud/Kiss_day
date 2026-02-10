@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiss Day 💋</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            overflow-x: hidden;
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 2rem 1rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            transform: rotate(45deg);
+            animation: floatUp 10s linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .quiz {
+            margin: 2rem auto;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 3s ease;
+        }
+
+        .quiz h2 {
+            margin-bottom: 1rem;
+        }
+
+        .quiz button {
+            display: block;
+            width: 100%;
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: #ff4081;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz button:hover {
+            background: #ff4081;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .kiss-btn {
+            margin-top: 2rem;
+            background: #fff;
+            color: #ff4081;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .kiss-btn:hover {
+            background: #ff4081;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            color: #ff4081;
+            padding: 2rem;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .popup-content img {
+            width: 120px;
+            margin-top: 1rem;
+        }
+
+        .compatibility {
+            margin: 2rem auto;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 3s ease;
+        }
+
+        .compatibility input {
+            display: block;
+            width: 100%;
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .compatibility button {
+            width: 100%;
+            background: white;
+            color: #ff4081;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .compatibility button:hover {
+            background: #ff4081;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        #loveResult {
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>💋 Happy Kiss Day My Love 💋</header>
+    <p class="message">A kiss is a lovely trick designed by nature to stop speech when words become superfluous... 💖
+    </p>
+    <audio id="bgMusic" src="song.mp3" autoplay loop hidden></audio>
+    <div class="quiz">
+        <h2>💞 Kiss Day Quiz 💞</h2>
+        <p>When was our first kiss? 😘</p>
+        <button onclick="checkAnswer('wrong')">When I first saw you</button>
+        <button onclick="checkAnswer('right')">On our first date 💖</button>
+        <button onclick="checkAnswer('wrong')">Still waiting 😅</button>
+        <div class="result" id="result"></div>
+    </div>
+    <div class="compatibility">
+        <h2>💞 Love Compatibility Game 💞</h2>
+        <p>Enter your names and see how much you match! 💖</p>
+        <input type="text" id="name1" placeholder="Your Name 💕">
+        <input type="text" id="name2" placeholder="Your Love’s Name 💞">
+        <button onclick="checkLove()">Check Compatibility 💘</button>
+        <div class="result" id="loveResult"></div>
+    </div>
+
+    <button class="kiss-btn" onclick="showPopup()">Send a Virtual Kiss 💋</button>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <h2>💞 Muaaah! 💞</h2>
+            <p>You’ve just received a virtual kiss full of love and warmth! 😘</p>
+            <img src="img.gif" alt="Kiss Gif">
+            <br>
+            <button class="kiss-btn" onclick="closePopup()">Close 💖</button>
+        </div>
+    </div>
+
+    <div class="heart-container" id="hearts"></div>
+
+    <script>
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 7 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 300);
+
+        // Quiz logic
+        function checkAnswer(ans) {
+            const result = document.getElementById('result');
+            if (ans === 'right') {
+                result.innerHTML = "You're absolutely right, my love! 💕 You remember everything perfectly!";
+                result.style.color = "#00ffcc";
+            } else {
+                result.innerHTML = "Oops! Try again, sweetheart 😘";
+                result.style.color = "#fff";
+            }
+        }
+
+        // Popup logic
+        function showPopup() {
+            document.getElementById('popup').style.display = 'flex';
+        }
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+    </script>
+    <script>
+        function checkLove() {
+            const name1 = document.getElementById('name1').value.trim();
+            const name2 = document.getElementById('name2').value.trim();
+            const result = document.getElementById('loveResult');
+
+            if (!name1 || !name2) {
+                result.innerHTML = "Please enter both names 😘";
+                result.style.color = "#fff";
+                return;
+            }
+
+            const lovePercent = Math.floor(Math.random() * 21) + 80; // between 80–100%
+            const messages = [
+                "A perfect pair made by destiny 💞",
+                "You two are love goals 😍",
+                "So much chemistry, even science can’t explain it 💘",
+                "You complete each other like heart and heartbeat 💋",
+                "Your love shines brighter than stars ✨"
+            ];
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+
+            result.innerHTML = `${name1} ❤️ ${name2} = ${lovePercent}%<br>${msg}`;
+            result.style.color = "#00ffcc";
+        }
+
+
+    </script>>
+    <script>
+        document.addEventListener("click", () => {
+            const music = document.getElementById("bgMusic");
+            if (music.paused) {
+                music.play().catch(() => { });
+            }
+        });
+    </script>
+</body>
+
+</html>
